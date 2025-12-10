@@ -1,0 +1,44 @@
+\<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Привітання</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding: 50px;
+    background: #fff;
+    color: #0057b7; /* синій колір прапора */
+    font-size: 48px;
+    transition: color 0.5s, transform 0.5s;
+  }
+  #greeting {
+    font-weight: bold;
+  }
+  .highlight {
+    color: #ffd700; /* жовтий колір прапора */
+    transform: scale(1.2);
+  }
+</style>
+</head>
+<body>
+
+<div id="greeting">Слава Україні!</div>
+<button onclick="animateGreeting()">Натисни для ефекту</button>
+
+<script>
+function animateGreeting() {
+  const greeting = document.getElementById('greeting');
+  greeting.classList.add('highlight');
+  setTimeout(() => {
+    greeting.classList.remove('highlight');
+  }, 1000); // ефект триває 1 секунду
+}
+
+// Можна автоматично показати ефект через 1 секунду після завантаження
+setTimeout(animateGreeting, 1000);
+</script>
+
+</body>
+</html>

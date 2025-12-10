@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Оцінка учня</title>
+<style>
+  body { font-family: Arial, sans-serif; padding: 20px; font-size: 18px; }
+  input { margin-right: 10px; width: 80px; }
+  button { margin-top: 10px; }
+  #output { margin-top: 20px; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<h2>Оцінка учня</h2>
+<p>Введіть оцінку (число від 1 до 12 або 1-5 залежно від школи):</p>
+
+<input id="grade" type="number" step="1" placeholder="Оцінка">
+<button id="check">Перевірити</button>
+
+<div id="output"></div>
+
+<script>
+document.getElementById('check').addEventListener('click', () => {
+  const grade = Number(document.getElementById('grade').value);
+  const output = document.getElementById('output');
+
+  if (!Number.isFinite(grade)) {
+    output.textContent = "Введіть правильну оцінку!";
+    return;
+  }
+
+  let result = "";
+
+  // Варіант 12-бальна система
+  if (grade >= 1 && grade <= 12) {
+    if (grade >= 10) result = "Відмінно ⭐⭐⭐";
+    else if (grade >= 7) result = "Добре ⭐⭐";
+    else if (grade >= 4) result = "Задовільно ⭐";
+    else result = "Погано ❌";
+  } else {
+    result = "Оцінка поза допустимим діапазоном!";
+  }
+
+  output.textContent = `Ваша оцінка: ${grade}. Коментар: ${result}`;
+});
+</script>
+
+</body>
+</html>

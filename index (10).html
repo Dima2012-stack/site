@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Сума в діапазоні</title>
+<style>
+  body { font-family: Arial, sans-serif; padding: 20px; font-size: 18px; }
+  input { margin-right: 10px; width: 100px; margin-bottom: 10px; }
+  button { margin-top: 10px; }
+  #output { margin-top: 20px; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<h2>Розрахунок суми чисел у діапазоні</h2>
+
+<label>Початок діапазону:</label>
+<input id="start" type="number" placeholder="Введіть число"><br>
+
+<label>Кінець діапазону:</label>
+<input id="end" type="number" placeholder="Введіть число"><br>
+
+<button id="calculate">Обчислити суму</button>
+
+<div id="output"></div>
+
+<script>
+document.getElementById('calculate').addEventListener('click', () => {
+  const start = Number(document.getElementById('start').value);
+  const end = Number(document.getElementById('end').value);
+  const output = document.getElementById('output');
+
+  if (!Number.isFinite(start) || !Number.isFinite(end)) {
+    output.textContent = "Введіть правильні числа!";
+    return;
+  }
+
+  if (start > end) {
+    output.textContent = "Початок діапазону не може бути більше за кінець!";
+    return;
+  }
+
+  let sum = 0;
+  for (let i = start; i <= end; i++) {
+    sum += i;
+  }
+
+  output.textContent = `Сума чисел від ${start} до ${end} = ${sum}`;
+});
+</script>
+
+</body>
+</html>

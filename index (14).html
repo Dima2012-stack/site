@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Квадратне рівняння</title>
+<style>
+  body { font-family: Arial, sans-serif; padding: 20px; font-size: 18px; }
+  input { margin-right: 10px; width: 80px; margin-bottom: 10px; }
+  button { margin-top: 10px; }
+  #output { margin-top: 20px; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<h2>Розв’язання квадратного рівняння ax² + bx + c = 0</h2>
+
+<label>a: <input id="a" type="number" step="any"></label><br>
+<label>b: <input id="b" type="number" step="any"></label><br>
+<label>c: <input id="c" type="number" step="any"></label><br>
+
+<button id="solve">Розв’язати</button>
+
+<div id="output"></div>
+
+<script>
+document.getElementById('solve').addEventListener('click', () => {
+  const a = Number(document.getElementById('a').value);
+  const b = Number(document.getElementById('b').value);
+  const c = Number(document.getElementById('c').value);
+  const output = document.getElementById('output');
+
+  if (a === 0) {
+    output.textContent = "Це не квадратне рівняння (a = 0)!";
+    return;
+  }
+
+  const discriminant = b*b - 4*a*c;
+
+  if (discriminant > 0) {
+    const x1 = (-b + Math.sqrt(discriminant)) / (2*a);
+    const x2 = (-b - Math.sqrt(discriminant)) / (2*a);
+    output.textContent = `Два корені: x₁ = ${x1.toFixed(2)}, x₂ = ${x2.toFixed(2)}`;
+  } else if (discriminant === 0) {
+    const x = -b / (2*a);
+    output.textContent = `Один корінь: x = ${x.toFixed(2)}`;
+  } else {
+    output.textContent = "Коренів немає у дійсних числах (D < 0)";
+  }
+});
+</script>
+
+</body>
+</html>

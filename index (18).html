@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Підрядки у рядку</title>
+<style>
+  body { font-family: Arial, sans-serif; padding: 20px; font-size: 18px; }
+  input { margin-bottom: 10px; width: 300px; }
+  button { margin-top: 10px; }
+  #output { margin-top: 20px; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<h2>Пошук підрядка в рядку</h2>
+
+<label>Основний рядок:</label><br>
+<input id="mainString" type="text" placeholder="Введіть рядок"><br>
+
+<label>Підрядок для пошуку:</label><br>
+<input id="substring" type="text" placeholder="Введіть підрядок"><br>
+
+<button id="check">Перевірити</button>
+
+<div id="output"></div>
+
+<script>
+document.getElementById('check').addEventListener('click', () => {
+  const mainString = document.getElementById('mainString').value.trim();
+  const substring = document.getElementById('substring').value.trim();
+  const output = document.getElementById('output');
+
+  if (!mainString || !substring) {
+    output.textContent = "Введіть обидва рядки!";
+    return;
+  }
+
+  // Перевірка на наявність підрядка
+  if (mainString.includes(substring)) {
+    output.textContent = `Рядок містить підрядок "${substring}" ✅`;
+  } else {
+    output.textContent = `Рядок не містить підрядок "${substring}" ❌`;
+  }
+});
+</script>
+
+</body>
+</html>

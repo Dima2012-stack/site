@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Вгадай число</title>
+<style>
+  body { font-family: Arial, sans-serif; padding: 20px; font-size: 18px; }
+  input { margin-right: 10px; width: 100px; }
+  button { margin-top: 10px; }
+  #output { margin-top: 20px; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<h2>Гра "Вгадай число"</h2>
+<p>Загадане число від 1 до 100. Спробуйте вгадати!</p>
+
+<input id="guess" type="number" placeholder="Ваше число">
+<button id="check">Перевірити</button>
+
+<div id="output"></div>
+
+<script>
+const numberToGuess = Math.floor(Math.random() * 100) + 1;
+let attempts = 0;
+
+document.getElementById('check').addEventListener('click', () => {
+  const guess = Number(document.getElementById('guess').value);
+  const output = document.getElementById('output');
+  attempts++;
+
+  if (!Number.isInteger(guess) || guess < 1 || guess > 100) {
+    output.textContent = "Введіть ціле число від 1 до 100!";
+    return;
+  }
+
+  if (guess === numberToGuess) {
+    output.textContent = `Вітаємо! Ви вгадали число ${numberToGuess} за ${attempts} спроб(и) 🎉`;
+  } else if (guess < numberToGuess) {
+    output.textContent = `Ні, число більше ніж ${guess}. Спробуйте ще!`;
+  } else {
+    output.textContent = `Ні, число менше ніж ${guess}. Спробуйте ще!`;
+  }
+});
+</script>
+
+</body>
+</html>

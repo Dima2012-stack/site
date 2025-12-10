@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Animal Compliments</title>
+<style>
+  body { font-family: Arial, sans-serif; padding: 20px; font-size: 18px; text-align: center; }
+  button { margin-top: 20px; font-size: 18px; padding: 10px 20px; }
+  #output { margin-top: 30px; font-weight: bold; color: #2b7cff; font-size: 22px; }
+</style>
+</head>
+<body>
+
+<h2>Animal Compliments 🐾</h2>
+
+<button id="show">show a compliment</button>
+
+<div id="output"></div>
+
+<script>
+const compliments = [
+  "you are cute as a kitten",
+  "you are brave as a lion",
+  "you are graceful as a cat",
+  "you are cheerful as a parrot",
+  "you are smart as a dolphin",
+  "you are gentle as a rabbit",
+  "you are strong as an elephant",
+  "you are charming as a fox"
+];
+
+document.getElementById('show').addEventListener('click', () => {
+  const randomIndex = Math.floor(Math.random() * compliments.length);
+  document.getElementById('output').textContent = compliments[randomIndex];
+});
+</script>
+
+</body>
+</html>

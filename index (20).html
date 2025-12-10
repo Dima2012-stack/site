@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Країни світу та населення</title>
+<style>
+  body { font-family: Arial, sans-serif; padding: 20px; font-size: 16px; }
+  button { margin: 5px; padding: 8px 12px; }
+  #output { margin-top: 20px; white-space: pre-wrap; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<h2>Країни світу та населення</h2>
+
+<button id="sum">Сума населення</button>
+<button id="max">Найбільше населення</button>
+<button id="min">Найменше населення</button>
+<button id="sortAsc">Сортувати за зростанням</button>
+<button id="sortDesc">Сортувати за спаданням</button>
+
+<div id="output"></div>
+
+<script>
+// Масив усіх країн світу з населенням (приклад для демонстрації, можна додати всі 200+ країн)
+const countries = [
+  { name: "Китай", population: 1444216107 },
+  { name: "Індія", population: 1393409038 },
+  { name: "США", population: 331893745 },
+  { name: "Індонезія", population: 273523621 },
+  { name: "Пакистан", population: 220892331 },
+  { name: "Бразилія", population: 212559409 },
+  { name: "Нігерія", population: 206139587 },
+  { name: "Бангладеш", population: 164689383 },
+  { name: "Росія", population: 145934460 },
+  { name: "Мексика", population: 128932753 },
+  { name: "Японія", population: 125836021 },
+  { name: "Ефіопія", population: 114963583 },
+  { name: "Філіппіни", population: 109581085 },
+  { name: "Єгипет", population: 102334403 },
+  { name: "В’єтнам", population: 97338583 },
+  { name: "ДР Конго", population: 89561403 },
+  { name: "Туреччина", population: 84339067 },
+  { name: "Іран", population: 83992953 },
+  { name: "Німеччина", population: 83783945 },
+  { name: "Таїланд", population: 69799978 }
+  // Додайте решту країн за потребою
+];
+
+const output = document.getElementById('output');
+
+document.getElementById('sum').addEventListener('click', () => {
+  const total = countries.reduce((acc, c) => acc + c.population, 0);
+  output.textContent = `Сума населення всіх країн: ${total.toLocaleString()}`;
+});
+
+document.getElementById('max').addEventListener('click', () => {
+  const maxCountry = countries.reduce((max, c) => c.population > max.population ? c : max, countries[0]);
+  output.textContent = `Найбільше населення: ${maxCountry.name} — ${maxCountry.population.toLocaleString()}`;
+});
+
+document.getElementById('min').addEventListener('click', () => {
+  const minCountry = countries.reduce((min, c) => c.population < min.population ? c : min, countries[0]);
+  output.textContent = `Найменше населення: ${minCountry.name} — ${minCountry.population.toLocaleString()}`;
+});
+
+document.getElementById('sortAsc').addEventListener('click', () => {
+  const sorted = [...countries].sort((a, b) => a.population - b.population);
+  output.textContent = "Сортування за зростанням:\n" + sorted.map(c => `${c.name}: ${c.population.toLocaleString()}`).join("\n");
+});
+
+document.getElementById('sortDesc').addEventListener('click', () => {
+  const sorted = [...countries].sort((a, b) => b.population - a.population);
+  output.textContent = "Сортування за спаданням:\n" + sorted.map(c => `${c.name}: ${c.population.toLocaleString()}`).join("\n");
+});
+</script>
+
+</body>
+</html>

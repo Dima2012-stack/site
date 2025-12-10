@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Перша буква заглавна</title>
+<style>
+  body { font-family: Arial, sans-serif; padding: 20px; font-size: 18px; }
+  input { margin-right: 10px; width: 250px; margin-bottom: 10px; }
+  button { margin-top: 10px; }
+  #output { margin-top: 20px; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<h2>Перша буква заглавна</h2>
+
+<label>Введіть текст:</label>
+<input id="text" type="text" placeholder="Ваш текст"><br>
+
+<button id="capitalize">Зробити заглавну першу букву</button>
+
+<div id="output"></div>
+
+<script>
+function capitalizeFirstLetter(str) {
+  if (!str) return "";
+  return str.charAt(0).toUpperCase() + str.slice(1);
+}
+
+document.getElementById('capitalize').addEventListener('click', () => {
+  const input = document.getElementById('text').value.trim();
+  const output = document.getElementById('output');
+
+  if (!input) {
+    output.textContent = "Введіть текст!";
+    return;
+  }
+
+  const result = capitalizeFirstLetter(input);
+  output.textContent = `Результат: ${result}`;
+});
+</script>
+
+</body>
+</html>

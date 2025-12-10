@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Перевірка на спам</title>
+<style>
+  body { font-family: Arial, sans-serif; padding: 20px; font-size: 18px; }
+  input { margin-bottom: 10px; width: 300px; }
+  button { margin-top: 10px; }
+  #output { margin-top: 20px; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<h2>Перевірка тексту на спам</h2>
+
+<label>Введіть текст:</label><br>
+<input id="text" type="text" placeholder="Ваш текст"><br>
+
+<button id="check">Перевірити</button>
+
+<div id="output"></div>
+
+<script>
+function isSpam(text) {
+  const spamWords = ["безкоштовно", "гарантія", "заработок", "клікни"]; // додайте потрібні слова
+  const lowerText = text.toLowerCase();
+
+  for (let word of spamWords) {
+    if (lowerText.includes(word)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+document.getElementById('check').addEventListener('click', () => {
+  const input = document.getElementById('text').value.trim();
+  const output = document.getElementById('output');
+
+  if (!input) {
+    output.textContent = "Введіть текст!";
+    return;
+  }
+
+  if (isSpam(input)) {
+    output.textContent = "Увага! Текст містить спамові слова ❌";
+  } else {
+    output.textContent = "Текст чистий ✅";
+  }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Перевірка логіну та паролю</title>
+<style>
+  body { font-family: Arial, sans-serif; padding: 20px; font-size: 18px; }
+  input { margin-bottom: 10px; display: block; width: 200px; }
+  button { margin-top: 10px; }
+  #output { margin-top: 20px; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<h2>Вхід на сайт</h2>
+
+<label>Логін:</label>
+<input id="login" type="text" placeholder="Введіть логін">
+
+<label>Пароль:</label>
+<input id="password" type="password" placeholder="Введіть пароль">
+
+<button id="check">Увійти</button>
+
+<div id="output"></div>
+
+<script>
+  // Приклад даних для перевірки
+  const validLogin = "acer";
+  const validPassword = "123408";
+
+  document.getElementById('check').addEventListener('click', () => {
+    const login = document.getElementById('login').value.trim();
+    const password = document.getElementById('password').value.trim();
+    const output = document.getElementById('output');
+
+    if (!login || !password) {
+      output.textContent = "Введіть логін і пароль!";
+      return;
+    }
+
+    if (login === validLogin && password === validPassword) {
+      output.textContent = "Вхід успішний ✅ Ласкаво просимо!";
+    } else {
+      output.textContent = "Помилка: неправильний логін або пароль ❌";
+    }
+  });
+</script>
+
+</body>
+</html>

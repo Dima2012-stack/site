@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вгадати число 0–100</title>
+</head>
+<body>
+  <h1>Вгадай число 0–100</h1>
+  <p>Натисніть кнопку, щоб почати гру. У діалоговому вікні можна натиснути <strong>Cancel</strong> або клавішу <kbd>Esc</kbd> для виходу.</p>
+  
+  <h2>Кроки гри:</h2>
+  <ol>
+    <li>Натисніть кнопку "Почати гру"</li>
+    <li>Введіть число від 0 до 100 у діалоговому вікні</li>
+    <li>Отримайте підказку: число більше чи менше від загаданого</li>
+    <li>Повторюйте до тих пір, поки не вгадаєте число</li>
+    <li>Вітаємо! Ви перемогли!</li>
+  </ol>
+  
+  <button id="startBtn">Почати гру</button>
+
+  <script>
+    function startGuessingGame() {
+      const secret = Math.floor(Math.random() * 101); // випадкове число 0..100
+      while (true) {
+        const input = prompt('Введіть число від 0 до 100 (або натисніть Cancel для виходу):');
+        if (input === null) {
+          alert('Гра скасована. Загадане число: ' + secret);
+          return;
+        }
+        const guess = Number(input);
+        if (!Number.isFinite(guess) || Number.isNaN(guess)) {
+          alert('Будь ласка, введіть коректне число.');
+          continue;
+        }
+        if (guess < 0 || guess > 100) {
+          alert('Число має бути між 0 та 100.');
+          continue;
+        }
+        if (guess === secret) {
+          alert('Вітаю! Ви вгадали число: ' + secret);
+          return;
+        }
+        if (guess < secret) {
+          alert('Підказка: загадане число більше.');
+        } else {
+          alert('Підказка: загадане число менше.');
+        }
+      }
+    }
+
+    document.getElementById('startBtn').addEventListener('click', startGuessingGame);
+  </script>
+</body>
+</html>

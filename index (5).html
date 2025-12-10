@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Місяць народження</title>
+<style>
+  body { font-family: Arial, sans-serif; padding: 20px; font-size: 18px; }
+  input { margin-right: 10px; }
+  button { margin-top: 10px; }
+  #output { margin-top: 20px; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<h2>Визначити місяць народження</h2>
+<p>Введіть свою дату народження:</p>
+
+<input id="birthdate" type="date">
+<button id="check">Перевірити</button>
+
+<div id="output"></div>
+
+<script>
+document.getElementById('check').addEventListener('click', () => {
+  const input = document.getElementById('birthdate').value;
+  const output = document.getElementById('output');
+
+  if (!input) {
+    output.textContent = "Введіть дату народження!";
+    return;
+  }
+
+  const date = new Date(input);
+  const monthNames = [
+    "Січень", "Лютий", "Березень", "Квітень", "Травень", "Червень",
+    "Липень", "Серпень", "Вересень", "Жовтень", "Листопад", "Грудень"
+  ];
+
+  const month = monthNames[date.getMonth()];
+  output.textContent = `Ви народилися у місяці: ${month}`;
+});
+</script>
+
+</body>
+</html>

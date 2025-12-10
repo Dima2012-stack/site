@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Вгадай машину</title>
+<style>
+  body { font-family: Arial, sans-serif; padding: 20px; font-size: 18px; }
+  input { margin-right: 10px; }
+  button { margin-top: 10px; }
+  #output { margin-top: 20px; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<h2>Гра "Вгадай машину"</h2>
+<p>Спробуй вгадати марку автомобіля:</p>
+
+<input id="guess" type="text" placeholder="Введи марку авто">
+<button id="check">Перевірити</button>
+
+<div id="output"></div>
+
+<script>
+  // Масив автомобілів
+  const cars = ["Hyundai", "BMW", "Mercedes", "Audi", "Toyota", "Kia", "Ford"];
+
+  // Випадково обираємо машину
+  const carToGuess = cars[Math.floor(Math.random() * cars.length)];
+
+  document.getElementById('check').addEventListener('click', () => {
+    const input = document.getElementById('guess').value.trim();
+    const output = document.getElementById('output');
+
+    if (!input) {
+      output.textContent = "Введіть назву автомобіля!";
+      return;
+    }
+
+    if (input.toLowerCase() === carToGuess.toLowerCase()) {
+      output.textContent = "Вірно! Це " + carToGuess + " 🚗🎉";
+    } else {
+      output.textContent = "Ні, це не " + input + ". Спробуй ще!";
+    }
+  });
+</script>
+
+</body>
+</html>

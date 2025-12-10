@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Вхід на сайт по віку</title>
+<style>
+  body { font-family: Arial, sans-serif; padding: 20px; font-size: 18px; }
+  input { margin-right: 10px; width: 100px; }
+  button { margin-top: 10px; }
+  #output { margin-top: 20px; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<h2>Вхід на сайт по віку</h2>
+<p>Введіть свій рік народження:</p>
+
+<input id="birthYear" type="number" placeholder="Рік народження" step="1">
+<button id="check">Перевірити</button>
+
+<div id="output"></div>
+
+<script>
+document.getElementById('check').addEventListener('click', () => {
+  const year = Number(document.getElementById('birthYear').value);
+  const output = document.getElementById('output');
+  const currentYear = new Date().getFullYear();
+  const minAge = 18; // мінімальний вік для входу
+
+  if (!Number.isFinite(year) || year <= 1900 || year > currentYear) {
+    output.textContent = "Введіть правильний рік народження!";
+    return;
+  }
+
+  const age = currentYear - year;
+
+  if (age >= minAge) {
+    output.textContent = `Вітаємо! Вам ${age} років. Доступ дозволено ✅`;
+  } else {
+    output.textContent = `Вибачте, вам лише ${age} років. Доступ заборонено ❌`;
+  }
+});
+</script>
+
+</body>
+</html>

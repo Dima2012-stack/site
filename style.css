@@ -1,0 +1,71 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+    color: #333;
+    text-align: center; /* Центрирует inline-элементы и текст в body */
+}
+
+/* Стилі для заголовка */
+.header {
+    background-color: #333;
+    color: white;
+    padding: 20px 0;
+}
+
+/* Ефект :hover для головного заголовка */
+.main-title {
+    font-size: 3em;
+    cursor: pointer;
+    transition: color 0.3s ease-in-out, transform 0.3s ease-in-out;
+    display: inline-block; /* Необходимо для корректной работы transform */
+}
+
+.main-title:hover {
+    color: #ffaa00; /* Зміна кольору при наведенні */
+    transform: scale(1.1); /* Збільшення розміру при наведенні */
+}
+
+/* Стилі для секцій */
+section {
+    padding: 40px 20px;
+    margin: 20px auto;
+    max-width: 900px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Контейнер для центрування відео */
+.video-container {
+    margin: 20px 0;
+    text-align: center; /* Центрирует видео */
+}
+
+/* Забезпечення адаптивності iframe (для YouTube) та нового тегу video (для MP4) */
+.video-container iframe,
+.video-container .responsive-video {
+    max-width: 100%;
+    height: auto;
+    display: block; /* Важно, чтобы видео вело себя как блок для max-width */
+    margin: 0 auto; /* Центрирование блока видео */
+}
+
+/* Стилі для контактів */
+.footer-contacts {
+    background-color: #333;
+    color: white;
+    padding: 30px 0;
+    margin-top: 40px;
+}
+
+.contacts-list a {
+    color: #ffaa00; /* Колір посилань */
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.contacts-list a:hover {
+    color: #fff; /* Зміна кольору посилань при наведенні */
+}

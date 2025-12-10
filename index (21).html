@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Український алфавіт</title>
+<style>
+  body { font-family: Arial, sans-serif; padding: 20px; font-size: 20px; }
+  #output { margin-top: 20px; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<h2>Український алфавіт</h2>
+
+<div id="output"></div>
+
+<script>
+// Масив українського алфавіту
+const alphabet = [
+  "а","б","в","г","ґ","д","е","є","ж","з","и","і","ї","й",
+  "к","л","м","н","о","п","р","с","т","у","ф","х","ц","ч","ш","щ",
+  "ь","ю","я"
+];
+
+// Виводимо в HTML
+document.getElementById("output").textContent =
+  alphabet.join(" ");
+</script>
+
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Факторіал числа</title>
+<style>
+  body { font-family: Arial, sans-serif; padding: 20px; font-size: 18px; }
+  input { margin-right: 10px; width: 100px; }
+  button { margin-top: 10px; }
+  #output { margin-top: 20px; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<h2>Обчислення факторіала числа</h2>
+
+<label>Введіть число:</label>
+<input id="number" type="number" min="0" step="1" placeholder="Число">
+<button id="calculate">Обчислити факторіал</button>
+
+<div id="output"></div>
+
+<script>
+function factorial(n) {
+  if (n === 0 || n === 1) return 1;
+  let result = 1;
+  for (let i = 2; i <= n; i++) {
+    result *= i;
+  }
+  return result;
+}
+
+document.getElementById('calculate').addEventListener('click', () => {
+  const n = Number(document.getElementById('number').value);
+  const output = document.getElementById('output');
+
+  if (!Number.isInteger(n) || n < 0) {
+    output.textContent = "Введіть ціле число >= 0!";
+    return;
+  }
+
+  const fact = factorial(n);
+  output.textContent = `Факторіал числа ${n} = ${fact}`;
+});
+</script>
+
+</body>
+</html>

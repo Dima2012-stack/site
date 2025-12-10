@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Довідник Switch Case</title>
+<style>
+  body { font-family: Arial, sans-serif; padding: 20px; font-size: 18px; }
+  input { margin-right: 10px; }
+  button { margin-top: 10px; }
+  #output { margin-top: 20px; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<h2>Довідник JavaScript: switch case</h2>
+<p>Введіть тему (наприклад: "JS", "оператор", "масив"):</p>
+
+<input id="topic" type="text" placeholder="Тема">
+<button id="check">Показати довідку</button>
+
+<div id="output"></div>
+
+<script>
+document.getElementById('check').addEventListener('click', () => {
+  const topic = document.getElementById('topic').value.trim().toLowerCase();
+  const output = document.getElementById('output');
+
+  if (!topic) {
+    output.textContent = "Введіть тему!";
+    return;
+  }
+
+  let message = "";
+
+  switch(topic) {
+    case "js":
+    case "javascript":
+      message = "JavaScript — це мова програмування для вебу, що дозволяє створювати динамічні сторінки.";
+      break;
+    case "switch":
+    case "switch case":
+      message = "Switch Case — оператор умовного переходу, який перевіряє значення змінної і виконує відповідний блок коду.";
+      break;
+    case "масив":
+    case "array":
+      message = "Масив — структура даних для зберігання множини значень під одним ім'ям, доступ до елементів за індексом.";
+      break;
+    case "функція":
+    case "function":
+      message = "Функція — блок коду, який можна викликати багаторазово для виконання певного завдання.";
+      break;
+    default:
+      message = "Тема не знайдена у довіднику.";
+  }
+
+  output.textContent = message;
+});
+</script>
+
+</body>
+</html>
